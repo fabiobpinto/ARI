@@ -176,6 +176,54 @@ C:\AzureResourceInventory\<TENANT_NAME>\All\
 └── AzureResourceInventory_Diagram_yyyy-MM-dd_HH-mm-ss.xml
 ```
 
+## Outputs gerados pelo ARI
+
+Ao finalizar o processamento, o Azure Resource Inventory (ARI) gera dois outputs principais no diretório correspondente ao tenant e à subscription selecionada.
+
+### Relatório Excel
+
+O arquivo Excel contém o inventário dos recursos Azure coletados pelo ARI.
+
+Padrão de nome utilizado pelo script:
+
+```text
+AzureResourceInventory_Report_yyyy-MM-dd_HH-mm-ss.xlsx
+```
+
+O relatório consolida as informações levantadas pelo ARI e pode ser utilizado para análise, documentação e consulta do ambiente Azure. Como o script executa o ARI com `-IncludeTags`, as tags coletadas dos recursos também são incluídas no inventário.
+
+### Diagrama XML
+
+O ARI também gera um arquivo XML contendo o diagrama da infraestrutura inventariada.
+
+Padrão de nome utilizado pelo script:
+
+```text
+AzureResourceInventory_Diagram_yyyy-MM-dd_HH-mm-ss.xml
+```
+
+Esse arquivo pode ser importado no **Draw.io (diagrams.net)** para visualizar e editar graficamente o diagrama gerado pelo ARI.
+
+Para importar:
+
+1. Acesse o Draw.io / diagrams.net.
+2. Selecione **File > Import From > Device**.
+3. Escolha o arquivo `AzureResourceInventory_Diagram_*.xml` gerado pelo script.
+4. O diagrama será carregado no Draw.io para visualização e edição.
+
+### Exemplo dos outputs
+
+```text
+C:\AzureResourceInventory\<TENANT_NAME>\<SUBSCRIPTION_NAME>\
+├── AzureResourceInventory_Report_2026-12-01_13-00-00.xlsx
+└── AzureResourceInventory_Diagram_2026-12-01_13-00-00.xml
+```
+
+| Output | Formato | Finalidade |
+|---|---|---|
+| Azure Resource Inventory Report | `.xlsx` | Inventário detalhado dos recursos Azure para análise e documentação |
+| Azure Resource Inventory Diagram | `.xml` | Diagrama da infraestrutura que pode ser importado e editado no Draw.io / diagrams.net |
+
 ## Funcionamento do script
 
 O script executa as seguintes etapas:
