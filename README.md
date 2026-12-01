@@ -1,0 +1,2 @@
+# ARI
+Azure Resource Inventory
