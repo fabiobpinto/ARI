@@ -215,23 +215,6 @@ Cria o diretório de saída, executa o `Invoke-ARI` para uma ou mais subscriptio
 | `-ReportName` | Define o nome base do relatório |
 | `-ReportDir` | Define o diretório de saída |
 
-## Observação importante sobre a sintaxe do PowerShell
-
-No PowerShell, a continuação de comandos em várias linhas deve utilizar o caractere de crase, `` ` ``, e não a barra invertida `\`.
-
-Exemplo correto:
-
-```powershell
-Invoke-ARI `
-    -TenantID $TenantId `
-    -SubscriptionID $SubscriptionIds `
-    -IncludeTags `
-    -ReportName $reportName `
-    -ReportDir $OutputDir
-```
-
-Essa correção também deve ser aplicada às chamadas de `Complete-AriOutputNames`, `Connect-AzAccount` e `Invoke-AriInventory` presentes no script original.
-
 ## Solução de problemas
 
 ### PowerShell incompatível
