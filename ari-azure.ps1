@@ -136,8 +136,8 @@ Write-Host "Selecione:" -ForegroundColor Yellow
 Write-Host ""
 Write-Host "  1             - Uma subscription"
 Write-Host "  1,3,4         - Varias subscriptions, em arquivos separados"
-Write-Host "  All-Separado  - Todas, um conjunto de arquivos por subscription"
-Write-Host "  All-Junto     - Todas em um unico conjunto de arquivos"
+Write-Host "  Separado  - Todas, um conjunto de arquivos por subscription"
+Write-Host "  Junto     - Todas em um unico conjunto de arquivos"
 Write-Host ""
 
 $selection = (Read-Host "Opcao").Trim()
@@ -145,7 +145,7 @@ $normalizedSelection = $selection.ToUpperInvariant().Replace(" ", "")
 $tenantOutputDir = Join-Path $BaseDir $TenantName
 
 switch ($normalizedSelection) {
-    "ALL-SEPARADO" {
+    "SEPARADO" {
         foreach ($subscription in $subscriptions) {
             $subscriptionFolder = ConvertTo-SafeFileName -Name $subscription.Name
             $outputDir = Join-Path $tenantOutputDir $subscriptionFolder
@@ -156,7 +156,7 @@ switch ($normalizedSelection) {
         }
     }
 
-    "ALL-JUNTO" {
+    "JUNTO" {
         $outputDir = Join-Path $tenantOutputDir "All"
         $subscriptionIds = @($subscriptions | ForEach-Object { $_.Id })
 
@@ -167,7 +167,7 @@ switch ($normalizedSelection) {
 
     default {
         if ($normalizedSelection -notmatch '^\d+(,\d+)*$') {
-            throw "Opcao invalida. Use 1, 1,3,4, All-Separado ou All-Junto."
+            throw "Opcao invalida. Use 1, 1,3,4, Separado ou Junto."
         }
 
         $selectedIndexes = @(
